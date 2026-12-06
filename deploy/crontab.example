@@ -1,0 +1,2 @@
+# m  h  dom mon dow  command   (server time zone)
+30   6  *   *   *    cd /opt/grid-report-bot && .venv/bin/gridreport report -i /srv/shared/outage_log.xlsx -c config.yaml -o out --send telegram >> out/cron.log 2>&1

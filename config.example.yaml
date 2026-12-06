@@ -1,0 +1,19 @@
+# Area / branding shown on the infographic
+area_name: "Demo Distribution Area"
+organisation: "Grid Ops"
+timezone: "Asia/Jakarta"
+
+# Monthly reliability targets (area level). The report shows month-to-date vs a
+# pro-rated target, i.e. target * day_of_month / days_in_month.
+targets:
+  saidi_minutes_per_month: 60.0
+  saifi_interruptions_per_month: 1.0
+
+# A feeder is flagged "repeat" when it has at least this many outages in the window.
+repeat_feeder:
+  min_outages: 3
+  window_days: 30
+
+# Outages shorter than this (minutes) are momentary and excluded from SAIDI/SAIFI,
+# following the common IEEE 1366 practice (5 minutes).
+momentary_threshold_minutes: 5

@@ -1,0 +1,13 @@
+[Unit]
+Description=Daily outage report (grid-report-bot)
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/grid-report-bot
+EnvironmentFile=/opt/grid-report-bot/.env
+ExecStart=/opt/grid-report-bot/.venv/bin/gridreport report \
+    --input /srv/shared/outage_log.xlsx \
+    --config /opt/grid-report-bot/config.yaml \
+    --out /opt/grid-report-bot/out \
+    --send telegram,whatsapp
