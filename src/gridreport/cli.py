@@ -5,6 +5,7 @@ import argparse
 import html
 import os
 import sys
+import zipfile
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
@@ -173,7 +174,14 @@ def main(argv: list[str] | None = None) -> int:
     s.set_defaults(func=cmd_sample)
 
     a = p.parse_args(argv)
-    return a.func(a)
+    try:
+        return a.func(a)
+    except FileNotFoundError as e:
+        print(f"gridreport: error: file not found: {e.filename}", file=sys.stderr)
+    except (ValueError, KeyError, zipfile.BadZipFile) as e:
+        # unreadable workbook, missing sheet/column, bad --date, ...
+        print(f"gridreport: error: {e}", file=sys.stderr)
+    return 2
 
 
 if __name__ == "__main__":
